@@ -1,0 +1,25 @@
+<div class="author">
+    <h1 class="author__heading">Search Results</h1>
+    <%- include('partials/search') %>
+</div>
+
+<section class="articles">
+    <ul class="article-ul">
+        <% if (data.length===0) { %>
+            <p>No articles found.</p>
+            <% } else { %>
+                <% data.forEach(post=> { %>
+                    <li>
+                        <a href="/post/<%= post._id %>">
+                            <span>
+                                <%= post.title %>
+                            </span>
+                            <span class="article-list__date">
+                                <%= post.createAt.toDateString() %>
+                            </span>
+                        </a>
+                    </li>
+                    <% }) %>
+                        <% } %>
+    </ul>
+</section>
